@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deck Companion</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <header class="tabs" role="tablist">
+    <button class="tab is-active" data-panel="web" role="tab">Web</button>
+    <button class="tab" data-panel="ai" role="tab">Ask AI</button>
+    <button class="tab" data-panel="settings" role="tab">Settings</button>
+  </header>
+
+  <!-- Web: browse references without leaving PowerPoint -->
+  <section id="panel-web" class="panel is-active">
+    <form id="web-form" class="row">
+      <input id="web-url" type="text" placeholder="Search or enter a website" autocomplete="off" />
+      <button type="submit" class="btn">Go</button>
+    </form>
+    <div class="row actions">
+      <button id="web-window" class="btn btn-quiet" type="button">Open in window</button>
+      <button id="web-insert" class="btn btn-quiet" type="button">Put link on slide</button>
+    </div>
+    <iframe id="web-frame" title="Web view" referrerpolicy="no-referrer"></iframe>
+    <p class="hint">Blank page? Some sites refuse to show inside other apps. Use Open in window.</p>
+  </section>
+
+  <!-- Ask AI: open-ended conversation that can see the current slide -->
+  <section id="panel-ai" class="panel">
+    <div id="chat-log" class="chat-log" aria-live="polite"></div>
+    <label class="check"><input id="ai-slide" type="checkbox" checked /> Include the selected slide</label>
+    <form id="ai-form" class="ai-form">
+      <textarea id="ai-input" rows="3" placeholder="Ask about this deck, or ask for copy, data, ideas..."></textarea>
+      <button type="submit" class="btn">Send</button>
+    </form>
+  </section>
+
+  <!-- Settings: the prototype uses the presenter's own API key -->
+  <section id="panel-settings" class="panel">
+    <label for="api-key">Anthropic API key</label>
+    <input id="api-key" type="password" placeholder="sk-ant-..." autocomplete="off" />
+    <button id="save-key" class="btn" type="button">Save key</button>
+    <p class="hint">Stored only on this computer, inside PowerPoint. The finished product would use your own server instead, so buyers never need a key.</p>
+    <p id="status" class="hint"></p>
+  </section>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
